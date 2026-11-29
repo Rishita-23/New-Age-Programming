@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A/B Experiment Report: checkout-button-test</title>
+<style>
+:root{--bg:#fff;--fg:#1b1f24;--muted:#5b6670;--line:#d8dee4;--card:#f6f8fa;--ship:#1a7f37;--noship:#cf222e;--inconclusive:#9a6700;--invalid:#8250df;--ci:#0969da;--boot:#bf3989}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#8b949e;--line:#30363d;--card:#161b22;--ship:#3fb950;--noship:#f85149;--inconclusive:#d29922;--invalid:#a371f7;--ci:#58a6ff;--boot:#db61a2}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 16px}h2{font-size:1.2rem;margin:32px 0 8px}h3{font-size:1.05rem;margin:0 0 8px}
+.verdict{border-left:6px solid var(--invalid);background:var(--card);padding:12px 16px;border-radius:6px}
+.verdict strong{font-size:1.25rem}
+.ship{border-color:var(--ship)}.noship{border-color:var(--noship)}.inconclusive{border-color:var(--inconclusive)}.invalid{border-color:var(--invalid)}
+table{border-collapse:collapse;width:100%;margin:8px 0}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0}
+.pass{color:var(--ship);font-weight:600}.fail{color:var(--noship);font-weight:600}
+.muted{color:var(--muted)}ul{margin:4px 0;padding-left:20px}
+svg text{fill:var(--fg);font-size:11px;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}svg .axis{stroke:var(--muted);stroke-dasharray:3 3}
+.analytic{stroke:var(--ci)}.boot{stroke:var(--boot)}svg line.bar{stroke-width:6;stroke-linecap:round}
+</style>
+</head>
+<body>
+<main>
+<h1>A/B Experiment Report: checkout-button-test</h1>
+<div class="verdict ship"><strong>SHIP</strong><br>&#34;converted&#34; improved significantly (p = 0.02404)</div>
+
+<h2>Data quality</h2>
+<table>
+<tbody>
+<tr><td>Rows read</td><td class="num">20426</td></tr>
+<tr><td>Valid rows analysed</td><td class="num">19904</td></tr>
+<tr><td>Malformed rows</td><td class="num">88</td></tr>
+<tr><td>Unknown-variant rows</td><td class="num">27</td></tr>
+<tr><td>Duplicate event rows removed</td><td class="num">215</td></tr>
+<tr><td>Users seen in both variants (excluded)</td><td class="num">96 (192 rows)</td></tr>
+<tr><td>Sample ratio check</td><td class="num"><span class="pass">pass</span>: observed 9866 / 10038, expected 9952 / 9952, chi-square 1.486, p = 0.2228</td></tr>
+</tbody>
+</table>
+<p class="muted">Malformed row reasons:</p>
+<ul><li>invalid converted: 28</li><li>invalid revenue: 32</li><li>invalid timestamp: 28</li></ul>
+
+<h2>Results</h2>
+<div class="card">
+<h3>converted <span class="muted">(binary)</span></h3>
+<table>
+<thead><tr><th>Variant</th><th class="num">n</th><th class="num">Mean</th></tr></thead>
+<tbody>
+<tr><td>control</td><td class="num">9866</td><td class="num">0.100649</td></tr>
+<tr><td>treatment</td><td class="num">10038</td><td class="num">0.11048</td></tr>
+</tbody>
+</table>
+<p>Absolute lift: <strong>0.00983148 (relative 9.77%)</strong></p>
+<p>two-proportion z-test: statistic 2.2565, p = 0.02404 (significant at alpha 0.05)</p>
+<svg role="img" aria-label="Confidence intervals for the difference in converted" viewBox="0 0 560 98" width="100%" style="max-width:560px">
+<line class="axis" x1="55.0" y1="6" x2="55.0" y2="98"/>
+<text x="55.0" y="98" text-anchor="middle" dy="-2">0</text>
+<g transform="translate(0,22)">
+<text x="10" y="-8">Analytic 95% CI [0.001296, 0.01837]</text>
+<line class="bar analytic" x1="86.5" y1="4" x2="501.8" y2="4"/>
+</g><g transform="translate(0,56)">
+<text x="10" y="-8">Bootstrap 95% CI [0.001182, 0.0185]</text>
+<line class="bar boot" x1="83.8" y1="4" x2="505.0" y2="4"/>
+</g>
+</svg>
+</div>
+<div class="card">
+<h3>revenue <span class="muted">(continuous)</span></h3>
+<table>
+<thead><tr><th>Variant</th><th class="num">n</th><th class="num">Mean</th></tr></thead>
+<tbody>
+<tr><td>control</td><td class="num">9866</td><td class="num">1.9644</td></tr>
+<tr><td>treatment</td><td class="num">10038</td><td class="num">2.24217</td></tr>
+</tbody>
+</table>
+<p>Absolute lift: <strong>0.277767 (relative 14.14%)</strong></p>
+<p>Welch t-test: statistic 2.1772, p = 0.02948 (significant at alpha 0.05)</p>
+<svg role="img" aria-label="Confidence intervals for the difference in revenue" viewBox="0 0 560 98" width="100%" style="max-width:560px">
+<line class="axis" x1="55.0" y1="6" x2="55.0" y2="98"/>
+<text x="55.0" y="98" text-anchor="middle" dy="-2">0</text>
+<g transform="translate(0,22)">
+<text x="10" y="-8">Analytic 95% CI [0.0277, 0.5278]</text>
+<line class="bar analytic" x1="78.6" y1="4" x2="505.0" y2="4"/>
+</g><g transform="translate(0,56)">
+<text x="10" y="-8">Bootstrap 95% CI [0.0115, 0.5259]</text>
+<line class="bar boot" x1="64.8" y1="4" x2="503.4" y2="4"/>
+</g>
+</svg>
+</div>
+
+<h2>Timings</h2>
+<ul><li>aggregate: 0.001 s</li><li>bootstrap: 0.175 s</li><li>ingest validate: 0.023 s</li><li>tests: 0.000 s</li><li>total: 0.199 s</li></ul>
+</main>
+</body>
+</html>
